@@ -26,7 +26,6 @@ export default function Checkout() {
   const [showGcash, setShowGcash] = useState(false)
   const [gcashReceipt, setGcashReceipt] = useState(null)
   const [gcashReceiptPreview, setGcashReceiptPreview] = useState(null)
-  const [referenceNumber, setReferenceNumber] = useState('')
   const [gcashSubmitting, setGcashSubmitting] = useState(false)
   const [reservingLater, setReservingLater] = useState(false)
   const [gcashError, setGcashError] = useState('')
@@ -160,9 +159,6 @@ export default function Checkout() {
       const formData = new FormData()
       formData.append('receipt', gcashReceipt)
       formData.append('paymentMethod', 'GCash')
-      if (referenceNumber.trim()) {
-        formData.append('referenceNumber', referenceNumber.trim())
-      }
 
       await api.post(`/customer/orders/${orderId}/payment`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -438,19 +434,6 @@ export default function Checkout() {
                     Open GCash payment link
                   </a>
                 )}
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                  GCash Reference Number (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={referenceNumber}
-                  onChange={(e) => setReferenceNumber(e.target.value)}
-                  placeholder="Enter 13-digit GCash Ref. No."
-                  className="input-field"
-                />
               </div>
 
               <div className="space-y-2">
