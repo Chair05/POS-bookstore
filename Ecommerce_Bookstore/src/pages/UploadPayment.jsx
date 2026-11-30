@@ -9,7 +9,6 @@ export default function UploadPayment() {
   const [loading, setLoading] = useState(false)
   const [receipt, setReceipt] = useState(null)
   const [receiptPreview, setReceiptPreview] = useState(null)
-  const [referenceNumber, setReferenceNumber] = useState('')
   const [submitted, setSubmitted] = useState(false)
 
   const handleFileChange = (e) => {
@@ -37,16 +36,12 @@ export default function UploadPayment() {
       toast.error('Please upload your payment receipt')
       return
     }
-    if (!referenceNumber.trim()) {
-      toast.error('Please enter the transaction/reference number')
-      return
-    }
 
     setLoading(true)
     try {
       const formData = new FormData()
       formData.append('receipt', receipt)
-      formData.append('referenceNumber', referenceNumber)
+      formData.append('paymentMethod', 'GCash')
 
       await api.post(`/customer/orders/${orderId}/payment`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -155,26 +150,6 @@ export default function UploadPayment() {
               onChange={handleFileChange}
               className="hidden"
             />
-          </div>
-
-          <div className="card">
-            <h2 className="text-base font-bold text-slate-900 mb-4">Transaction Details</h2>
-            <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                Transaction / Reference Number
-              </label>
-              <input
-                type="text"
-                value={referenceNumber}
-                onChange={(e) => setReferenceNumber(e.target.value)}
-                className="input-field"
-                placeholder="Enter your GCash reference number"
-                required
-              />
-              <p className="text-xs text-slate-400 mt-1.5">
-                Found in your GCash confirmation screen or SMS receipt.
-              </p>
-            </div>
           </div>
 
           <button
