@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://environment-township-pleased-sampling.trycloudflare.com/api/:path*"
+      "destination": "https://rich-leaving-integer-share.trycloudflare.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://environment-township-pleased-sampling.trycloudflare.com/uploads/:path*"
+      "destination": "https://rich-leaving-integer-share.trycloudflare.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
