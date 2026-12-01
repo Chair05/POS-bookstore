@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://consultancy-assure-thoughts-tcp.trycloudflare.com/api/:path*"
+      "destination": "https://student-zoloft-studies-classic.trycloudflare.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://consultancy-assure-thoughts-tcp.trycloudflare.com/uploads/:path*"
+      "destination": "https://student-zoloft-studies-classic.trycloudflare.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
