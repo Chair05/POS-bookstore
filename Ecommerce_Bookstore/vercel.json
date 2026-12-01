@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://organizing-baths-slim-jewel.trycloudflare.com/api/:path*"
+      "destination": "https://api.trycloudflare.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://organizing-baths-slim-jewel.trycloudflare.com/uploads/:path*"
+      "destination": "https://api.trycloudflare.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
