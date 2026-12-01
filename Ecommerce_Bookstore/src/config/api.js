@@ -52,9 +52,20 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    const isLoginRequest = error.config?.url?.includes('/auth/login')
-    if (error.response?.status === 401 && !isLoginRequest) {
+  async (error) => {
+    const config = error.config || {}
+    const status = error.response?.status
+    const method = String(config.method || '').toLowerCase()
+    const isTransient = !status || status === 502 || status === 503 || status === 504 || status === 522 || status === 530
+
+    if (method === 'get' && isTransient && (config.__retryCount || 0) < 3) {
+      config.__retryCount = (config.__retryCount || 0) + 1
+      await new Promise((resolve) => setTimeout(resolve, config.__retryCount * 1500))
+      return api.request(config)
+    }
+
+    const isLoginRequest = config.url?.includes('/auth/login')
+    if (status === 401 && !isLoginRequest) {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
       window.location.href = '/login'
