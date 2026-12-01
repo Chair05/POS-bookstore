@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://transform-blah-away-hope.trycloudflare.com/api/:path*"
+      "destination": "https://desktops-canberra-targets-them.trycloudflare.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://transform-blah-away-hope.trycloudflare.com/uploads/:path*"
+      "destination": "https://desktops-canberra-targets-them.trycloudflare.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
