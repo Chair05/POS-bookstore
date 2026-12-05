@@ -1,11 +1,11 @@
 const CATEGORY_META = {
   shirt: {
-    subtitle: 'Polo shirts & campus tees',
+    subtitle: 'BSIT, SHTM & ARFIEN shirts',
     badgeBg: 'bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white',
     ringColor: 'hover:border-blue-300',
   },
   'school clothes': {
-    subtitle: 'Uniforms & P.E. attire',
+    subtitle: 'School uniforms & P.E. sets',
     badgeBg: 'bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white',
     ringColor: 'hover:border-indigo-300',
   },
@@ -15,12 +15,12 @@ const CATEGORY_META = {
     ringColor: 'hover:border-amber-300',
   },
   'school supplies': {
-    subtitle: 'Notebooks, paper & stationery',
+    subtitle: 'Paper, pens & stationery',
     badgeBg: 'bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white',
     ringColor: 'hover:border-emerald-300',
   },
   merchandise: {
-    subtitle: 'Official LCCB campus gear',
+    subtitle: 'Hoodies & LCCB campus gear',
     badgeBg: 'bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white',
     ringColor: 'hover:border-purple-300',
   },
@@ -39,15 +39,15 @@ const DEFAULT_META = {
 
 export function resolveCategoryKey(rawName = '') {
   const name = String(rawName || '').trim().toLowerCase()
-  if (name.includes('shirt') || name.includes('polo') || name.includes('tee')) return 'shirt'
-  if (name.includes('cloth') || name.includes('uniform') || name.includes('pant') || name.includes('pe')) {
+  if (name.includes('uniform') || name.includes('apparel') || name.includes('cloth') || name.includes('pant') || name.includes('pe')) {
     return 'school clothes'
   }
+  if (name.includes('shirt') || name.includes('polo') || name.includes('tee') || name.includes('department')) return 'shirt'
   if (name.includes('foot') || name.includes('shoe') || name.includes('sneaker')) return 'foot wear'
   if (name.includes('suppl') || name.includes('stationery') || name.includes('paper') || name.includes('pen')) {
     return 'school supplies'
   }
-  if (name.includes('merch') || name.includes('bag') || name.includes('tote') || name.includes('lanyard')) {
+  if (name.includes('merch') || name.includes('bag') || name.includes('tote') || name.includes('lanyard') || name.includes('hoodie')) {
     return 'merchandise'
   }
   if (name.includes('book') || name.includes('module')) return 'books'
