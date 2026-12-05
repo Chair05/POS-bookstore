@@ -63,36 +63,32 @@ export default function CategoryIcon({ category, className = 'w-6 h-6' }) {
   const key = resolveCategoryKey(category)
 
   if (key === 'shirt') {
-    // Collared Polo Shirt with Placket & Buttons
+    // Full-bodied Department T-Shirt with bold silhouette & chest badge
     return (
-      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path
-          d="M16 3l4.5 2.6a1.5 1.5 0 0 1 .55 2.05l-1.7 2.95a1.2 1.2 0 0 1-1.64.44L16 10v9a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-9l-1.71 1.04a1.2 1.2 0 0 1-1.64-.44L2.95 7.65A1.5 1.5 0 0 1 3.5 5.6L8 3"
+          d="M8.5 3.5h7l5.5 3.2-2.2 4.3L17 9.8V20a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20V9.8L5.2 11 3 6.7l5.5-3.2z"
           fill="currentColor"
-          fillOpacity="0.12"
+          fillOpacity="0.16"
         />
-        <path d="M8 3l2 2.5L12 4l2 1.5L16 3" />
-        <path d="M8 3a4 4 0 0 0 8 0" />
-        <path d="M12 4v5.5" />
-        <circle cx="12" cy="6.5" r="0.45" fill="currentColor" />
-        <circle cx="12" cy="8.5" r="0.45" fill="currentColor" />
+        <path d="M9 3.5a3 3 0 0 0 6 0" />
+        <path d="M13 10.5h2" />
       </svg>
     )
   }
 
   if (key === 'school clothes') {
-    // School Uniform Jacket / Vest & Pleated Crest Detail
+    // Bold Collared Uniform Polo / School Blazer with lapel & pocket crest
     return (
-      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+      <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path
-          d="M8.5 3h7l3.5 3.5-2.2 3L15.5 8v12a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V8L7.2 9.5 5 6.5 8.5 3z"
+          d="M8 3.5h8l5 3.3-2 4.2L17.5 10V20a1.5 1.5 0 0 1-1.5 1.5H8A1.5 1.5 0 0 1 6.5 20V10L5 11l-2-4.2 5-3.3z"
           fill="currentColor"
-          fillOpacity="0.12"
+          fillOpacity="0.16"
         />
-        <path d="M8.5 3L12 8.5 15.5 3" />
-        <path d="M12 8.5V21" />
-        <rect x="13.2" y="10.5" width="1.6" height="1.8" rx="0.4" />
-        <path d="M8.5 15.5h7" strokeOpacity="0.6" />
+        <path d="M8.5 3.5L12 8l3.5-4.5" />
+        <path d="M12 8v4.5" />
+        <rect x="13.2" y="12.5" width="2.3" height="2.4" rx="0.5" fill="currentColor" fillOpacity="0.25" />
       </svg>
     )
   }
