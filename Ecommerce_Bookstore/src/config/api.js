@@ -1,11 +1,12 @@
 import axios from 'axios'
 
-const rawApiUrl = import.meta.env.VITE_API_URL || '/api'
-const API_BASE_URL = (
+const rawApiUrl = (import.meta.env.VITE_API_URL || '/api').trim().replace(/\/+$/, '')
+const API_BASE_URL =
   import.meta.env.PROD && /\.trycloudflare\.com/i.test(rawApiUrl)
     ? '/api'
-    : rawApiUrl
-).replace(/\/+$/, '')
+    : /^https?:\/\//i.test(rawApiUrl) && !/\/api$/i.test(rawApiUrl)
+      ? `${rawApiUrl}/api`
+      : rawApiUrl
 
 const api = axios.create({
   baseURL: API_BASE_URL,
